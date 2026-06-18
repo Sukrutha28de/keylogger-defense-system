@@ -1,0 +1,7 @@
+venv/
+__pycache__/
+*.pyc
+logs/keystrokes.log
+logs/clipboard.log
+logs/screenshots/*.png
+*.html
