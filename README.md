@@ -1,28 +1,24 @@
-# Keylogger Detection & Defense System
+# Keylogger Defense System
 
-An educational cybersecurity project that demonstrates both the attack and defense sides of keylogger threats on Linux.
+Educational keylogger with real-time defense monitoring dashboard built on Ubuntu Linux.
 
-## Features
+## What it does
 
-**Attack side:**
-- Keystroke capture using Linux evdev (kernel-level)
+**Attack side** — demonstrates how keyloggers capture data:
+- Keystroke logging using Linux evdev (kernel-level)
 - Clipboard monitoring using xclip
 - Periodic screenshot capture using Flameshot
-- Unified controller running all three simultaneously
+- All three running simultaneously via Python threading
 
-**Defense side:**
-- Static detection tool scanning 6 system indicators
+**Defense side** — detects and stops keylogger activity:
+- Static detector scanning 6 system indicators
 - Real-time defense monitor with live web dashboard
 - Process identification (PID, user, severity)
 - One-click process termination from browser
 
 ## Key Finding
 
-Ubuntu's Wayland display server blocks userspace keylogger libraries (pynput) entirely. Kernel-level access through evdev bypasses this — removing the user from the `input` group is the fix.
-
-## Tech Stack
-
-Python 3.14 | evdev | xclip | Flameshot | Python threading | HTTP server | Ubuntu 24 (Wayland)
+Ubuntu's Wayland display server blocks userspace keylogger libraries (pynput) entirely. evdev bypasses this by reading directly from /dev/input/event2 at the kernel level. Removing users from the `input` group blocks even this approach.
 
 ## Setup (5 commands)
 
@@ -31,26 +27,29 @@ sudo apt install python3-venv xclip flameshot
 python3 -m venv venv
 source venv/bin/activate
 pip install evdev pyperclip Pillow
-sudo usermod -aG input $USER  # then log out & in
 ```
 
 ## Usage
 
-**Defense monitor:**
+**Start defense monitor:**
 ```bash
 python3 defense/live_monitor.py
 ```
 
-**Keylogger (for testing):**
+**Start keylogger (in another terminal):**
 ```bash
 python3 src/main.py
 ```
 
-**Static detector:**
+**Run static detector:**
 ```bash
 python3 detection/detector.py
 ```
 
+## Tech Stack
+
+Python 3.14 | evdev | xclip | Flameshot | Python threading | HTTP server | Ubuntu 24 (Wayland)
+
 ## Disclaimer
 
-**Educational use only.** Runs only on the user's own machine. No data is transmitted over any network. Do not use on systems you do not own.
+For educational purposes only. Run only on your own machine. Do not use on others.
